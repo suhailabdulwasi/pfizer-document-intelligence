@@ -16,7 +16,7 @@ class LayoutItem:
     label: str | None = None
 
 
-def extract_layout(data: bytes) -> tuple[LayoutItem, ...]:
+def extract_layout(data: bytes, *, borderless: bool = False) -> tuple[LayoutItem, ...]:
     record = ingest_pdf(data)
     result = []
     with pymupdf.open(stream=data, filetype="pdf") as doc:
@@ -40,10 +40,12 @@ def extract_layout(data: bytes) -> tuple[LayoutItem, ...]:
                         if match:
                             # Evidence retains the entire source line, not a fabricated value box.
                             result.append(LayoutItem("field", item, label=match.group(1).strip()))
-            # PyMuPDF table detection on rotated pages is not supported by this adapter.
-            if page.rotation:
-                continue
-            for ti, table in enumerate(page.find_tables(strategy="lines").tables):
+            # This document is an in-memory copy; normalize rotation for table detection.
+            page.set_rotation(0)
+            tables = page.find_tables(strategy="lines").tables
+            if borderless and not tables:
+                tables = page.find_tables(strategy="text", min_words_vertical=3).tables
+            for ti, table in enumerate(tables):
                 values = table.extract()
                 for ri, row in enumerate(table.rows):
                     for ci, box in enumerate(row.cells):
