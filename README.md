@@ -4,9 +4,9 @@ Independent follow-up to the Pfizer Advanced AI-Powered Document Insights & Data
 
 Goal: extract structured information from heterogeneous documents and answer questions with traceable evidence, calibrated abstention and reproducible evaluation. Only public or synthetic documents will be used.
 
-## Current status — milestone 3
+## Current status — milestone 5
 
-Implemented: SHA-256 document identity, immutable page evidence contracts, deterministic lexical overlap retrieval, native PDF ingestion, and page provenance. Blank pages are routed to local Tesseract OCR with grayscale contrast normalization and explicit failure states. Layout extraction, classification, dense retrieval, generation, calibration and deployment remain planned. No real-world performance claims.
+Implemented: document identity, page provenance, lexical retrieval, native PDF ingestion, OCR fallback, native layout/fields/ruled tables, OCR word coordinates, heuristic mixed-page routing and multi-label keyword classification with an unknown outcome. Optional borderless detection is experimental. Scanned table reconstruction, learned classification, dense retrieval, generation, calibration and deployment are pending. No real-world performance claims.
 
 ## Run locally
 
@@ -17,4 +17,4 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-See [evaluation protocol](docs/benchmark.md) and [ingestion design](docs/ingestion.md). See [OCR design](docs/ocr.md). Next: layout and table extraction.
+Design notes: [evaluation](docs/benchmark.md), [ingestion](docs/ingestion.md), [OCR](docs/ocr.md), [layout](docs/layout.md), [routing](docs/routing.md). Next: chunking, embeddings and indexing.
