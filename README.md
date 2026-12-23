@@ -6,7 +6,7 @@ Goal: extract structured information from heterogeneous documents and answer que
 
 ## Current status — milestone 5
 
-Implemented: document identity, page provenance, lexical retrieval, native PDF ingestion, OCR fallback, native layout/fields/ruled tables, OCR word coordinates, heuristic mixed-page routing and multi-label keyword classification with an unknown outcome. Optional borderless detection is experimental. Scanned table reconstruction, learned classification, dense retrieval, generation, calibration and deployment are pending. No real-world performance claims.
+Implemented: document identity, page provenance, lexical retrieval, native PDF ingestion, OCR fallback, native layout/fields/ruled tables, OCR word coordinates, heuristic mixed-page routing and multi-label keyword classification with an unknown outcome. Optional borderless detection and standalone scanned ruled-grid reconstruction pass simple synthetic checks; scanned grids are not yet integrated into the document pipeline. Learned classification, dense retrieval, generation, calibration and deployment are pending. No real-world performance claims.
 
 ## Run locally
 
