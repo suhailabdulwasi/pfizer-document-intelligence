@@ -36,7 +36,8 @@ class LayoutTests(unittest.TestCase):
     def test_rotation(self):
         items = extract_layout(self.fixture(90))
         self.assertTrue(any(i.kind == "field" for i in items))
-        self.assertFalse(any(i.kind == "cell" for i in items))
+        self.assertEqual({(i.row, i.column): i.evidence.text for i in items if i.kind == "cell"},
+                         {(0, 0): "Group", (0, 1): "Count", (1, 0): "A", (1, 1): "42"})
         for item in items:
             x0, y0, x1, y1 = item.evidence.bbox
             self.assertTrue(0 <= x0 < x1 <= 1 and 0 <= y0 < y1 <= 1)
