@@ -4,9 +4,9 @@ Independent follow-up to the Pfizer Advanced AI-Powered Document Insights & Data
 
 Goal: extract structured information from heterogeneous documents and answer questions with traceable evidence, calibrated abstention and reproducible evaluation. Only public or synthetic documents will be used.
 
-## Current status — milestone 6
+## Current status — milestone 8
 
-Implemented: document identity, page provenance, lexical retrieval, native PDF ingestion, OCR fallback, native layout/fields/ruled tables, OCR word coordinates, heuristic mixed-page routing and multi-label keyword classification with an unknown outcome. Optional borderless detection and standalone scanned ruled-grid reconstruction pass simple synthetic checks; scanned grids are not yet integrated into the document pipeline. Added source-offset chunks, exact cosine indexing, an offline feature-hashing baseline and an unverified optional local semantic embedding adapter. Learned classification, hybrid retrieval, generation, calibration and deployment remain pending. No real-world performance claims.
+Implemented: document identity, page provenance, lexical retrieval, native PDF ingestion, OCR fallback, native layout/fields/ruled tables, OCR word coordinates, heuristic mixed-page routing and multi-label keyword classification with an unknown outcome. Optional borderless detection and standalone scanned ruled-grid reconstruction pass simple synthetic checks; scanned grids are not yet integrated into the document pipeline. Added source-offset chunks, exact cosine indexing, an offline feature-hashing baseline and an unverified optional local semantic embedding adapter. Added BM25, vector rank fusion, heuristic reranking and extractive answering with exact source citation verification and lexical abstention. Learned classification, semantic backend validation, free-form model generation, calibration and deployment remain pending. No real-world performance claims.
 
 ## Run locally
 
@@ -17,4 +17,4 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-Design notes: [evaluation](docs/benchmark.md), [ingestion](docs/ingestion.md), [OCR](docs/ocr.md), [layout](docs/layout.md), [routing](docs/routing.md). [Indexing](docs/index.md). Next: hybrid retrieval and reranking.
+Design notes: [evaluation](docs/benchmark.md), [ingestion](docs/ingestion.md), [OCR](docs/ocr.md), [layout](docs/layout.md), [routing](docs/routing.md). [Indexing](docs/index.md). [Retrieval](docs/retrieval.md), [Answering](docs/answering.md). Next: confidence calibration and adversarial tests.
