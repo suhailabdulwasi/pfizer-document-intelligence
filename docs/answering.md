@@ -1,0 +1,3 @@
+# Evidence-grounded answering
+
+Milestone 8 implements an extractive retrieval-augmented answer baseline. Informative query terms are matched to candidate source excerpts. The output is a verbatim excerpt with a source document digest, page, chunk ID and exact character offsets. Verification rejects a mismatched quote, page, document, chunk or offset. No answer is returned if no candidate passes the lexical gate. This gate is not calibrated and cannot guarantee semantic entailment, relevance, completeness or resistance to misleading source content. Sentence splitting is heuristic. No generative LLM is invoked and no clinical advice is produced. The seven synthetic unit tests are supplied but not yet verified as executed. No real-world benchmark claim.
