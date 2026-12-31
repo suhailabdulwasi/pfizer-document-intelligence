@@ -4,11 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pfizer-document-intelligence"
-version = "0.9.0"
+version = "0.10.0"
 requires-python = ">=3.11"
 dependencies = ["PyMuPDF==1.26.7", "Pillow==12.3.0"]
 
 [project.optional-dependencies]
+api = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1", "httpx>=0.27,<1"]
 semantic = ["sentence-transformers>=3,<6"]
 
 [tool.setuptools.packages.find]
