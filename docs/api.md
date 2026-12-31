@@ -1,0 +1,3 @@
+# Local application
+
+Install with `python -m pip install -e '.[api]'` and run `uvicorn pfizer_di.api:app --host 127.0.0.1 --port 8000`. Open http://127.0.0.1:8000 or /docs. POST raw PDF bytes to /analyze with an optional question query parameter. Results include page routes, classification, evidence, fields, table cells and exact extractive citations. No persistent storage, remote model, or fitted confidence model. OCR text is reconstructed from word order and has page-level provenance. Mixed-page text may duplicate native text. The 10 MB/20 page limits and per-page OCR timeout are not a security sandbox; do not expose publicly or process untrusted documents. Four integration tests supplied; execution pending. Run with python -m unittest discover -s tests -v.
